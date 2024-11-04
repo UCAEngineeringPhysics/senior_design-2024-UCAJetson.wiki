@@ -9,6 +9,9 @@ ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true unite_imu_me
 ros2 launch rtabmap_launch rtabmap.launch.py rtabmap_args:="--delete_db_on_start" rgb_topic:=/camera/camera/color/image_raw depth_topic:=/camera/camera/aligned_depth_to_color/image_raw camera_info_topic:=/camera/camera/color/camera_info frame_id:=camera_link imu_topic:=/camera/camera/imu rviz:=true
 ```
 
+# Nodes and Topics Topology
+![rqt_graph](images/debug/rtabmap_realsense_node_graph.png)
+
 # Output
 ```console
 [INFO] [launch]: All log files can be found below /home/pbd0/.ros/log/2024-11-03-17-27-34-565028-1900x-6027
