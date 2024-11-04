@@ -10,7 +10,7 @@ ros2 launch rtabmap_launch rtabmap.launch.py rtabmap_args:="--delete_db_on_start
 ```
 
 # Nodes and Topics Topology
-![rqt_graph](images/debug/rtabmap_realsense_node_graph.png)
+![rqt_graph](https://github.com/UCAEngineeringPhysics/senior_design-2024-UCAJetson/blob/7d99b6ef5b9df21c08f213d7edb280b093d9a56c/images/debug/rtabmap_realsense_node_graph.png)
 
 # Output
 ```console
