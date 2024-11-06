@@ -86,7 +86,6 @@ The source workspace should look like this:
 ```
 
 ## Extend Base Collections with more Flavors
-Make sure you are still at the right location:
 ```console
 cd ~/ros/humble/src  # make sure you are still at the right location
 git clone https://github.com/ros/diagnostics.git -b ros2-humble  # rs depend
@@ -103,10 +102,11 @@ git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master
 
 ## Install Dependencies using `rosdep`
 ```console
+cd ~/ros/humble/  # Get ready to build
 sudo apt upgrade
 sudo rosdep init
 rosdep update
-rosdep install --from-paths src --ignore-src -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
+rosdep install --from-paths src --ignore-src -r -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
 ```
 
 
