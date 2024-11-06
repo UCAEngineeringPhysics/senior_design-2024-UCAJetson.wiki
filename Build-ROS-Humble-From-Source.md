@@ -69,7 +69,7 @@ cd ~/ros/humble/src
 vcs import --input https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos
 ``` 
 The source workspace should look like this:
-```
+```bash
 /home/<username>/ros/humble/src/
 ├── ament
 ├── eclipse-cyclonedds
@@ -88,29 +88,18 @@ The source workspace should look like this:
 ## Extend Base Collections with more Flavors
 Make sure you are still at the right location:
 ```console
-cd ~/ros/humble/src
+cd ~/ros/humble/src  # make sure you are still at the right location
+git clone https://github.com/ros/diagnostics.git -b ros2-humble  # rs depend
+git clone https://github.com/ros-perception/vision_opencv.git -b humble  # rs depend
+git clone https://github.com/ros-perception/perception_pcl.git -b ros2  # rs depend
+git clone https://github.com/ros-perception/pcl_msgs.git -b ros2  # rs depend
+git clone https://github.com/christianrauch/apriltag_msgs.git  # rtabmap depend
+git clone https://github.com/ros/bond_core.git -b ros2  # nav2 depend
+git clone https://github.com/BehaviorTree/behaviortree_cpp_v3-release.git -b release/humble/behaviortree_cpp_v3/3.8.7-1  # nav2 depend
+git clone https://github.com/ros/angles.git -b ros2  # nav2 depend
+git clone https://github.com/ros2-gbp/ompl-release.git -b release/humble/ompl
+git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master
 ```
-1. [diagnotics](https://github.com/ros/diagnostics/tree/ros2-humble)
-```console
-git clone https://github.com/ros/diagnostics.git -b ros2-humble
-```
-1. [vision_opencv](https://github.com/ros-perception/vision_opencv/tree/humble)
-```console
-git clone https://github.com/ros-perception/vision_opencv.git -b humble
-```
-1. [realsense-ros](https://github.com/IntelRealSense/realsense-ros)
-```console
-git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master src
-```
-1. [rtabmap]()
-```console
-git clone https://github.com/introlab/rtabmap.git
-```
-1. [rtabmap_ros]()
-```console
-git clone https://github.com/introlab/rtabmap_ros.git -b ros2 
-```
-
 
 ## Install Dependencies using `rosdep`
 ```console
