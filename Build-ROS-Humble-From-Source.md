@@ -19,7 +19,7 @@ locale  # verify settings
 ```
 
 ## Add the ROS 2 apt repository
-1. Enobale Ubuntu Universe Repository
+1. Enable Ubuntu Universe Repository
 ```console
 sudo apt install software-properties-common
 sudo add-apt-repository universe
@@ -61,12 +61,42 @@ python3 -m pip install -U \
 ```
 
 # Get ROS 2 Source Code
-Create a workspace and clone all repos:
+Create a source workspace and clone all base repos:
 ```console
 mkdir -p ~/ros/humble/src
-cd ~/ros/humble
-vcs import --input https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos src
+cd ~/ros/humble/src
+vcs import --input https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos
 ``` 
+The source workspace should look like this:
+```
+/home/<username>/ros/humble/src/
+├── ament
+├── eclipse-cyclonedds
+├── eclipse-iceoryx
+├── eProsima
+├── ignition
+├── osrf
+├── ros
+├── ros2
+├── ros-perception
+├── ros-planning
+├── ros-tooling
+└── ros-visualization
+```
+
+## Extend Base Collections with more Flavors
+1. Realsense
+```console
+git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master src
+```
+ 
+## Install Dependencies using `rosdep`
+```console
+sudo apt upgrade
+sudo rosdep init
+rosdep update
+rosdep install --from-paths src --ignore-src -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
+```
 
 
 
