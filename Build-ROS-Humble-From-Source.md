@@ -69,7 +69,7 @@ cd ~/ros/humble/src
 vcs import --input https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos
 ``` 
 The source workspace should look like this:
-```bash
+```
 /home/<username>/ros/humble/src/
 ├── ament
 ├── eclipse-cyclonedds
@@ -109,6 +109,28 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
 ```
 
+## Build the Code in the Workspace
+```console
+cd ~/ros/humble/
+colcon build --symlink-install
+```
+
+# Post-Installation
+## Get ROS Environment Ready for Future Usage
+```console
+echo "source ~/ros/humble/install/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## Demo Test
+1. Run `talker` from `demo_nodes_cpp` package:
+```console
+ros2 run demo_nodes_cpp talker
+```
+2. Open a new terminal and run `listener` from `demo_nodes_py` package:
+```console
+ros2 run demo_nodes_py listener
+```
 
 
 
