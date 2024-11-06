@@ -42,6 +42,7 @@ sudo apt update && sudo apt install -y \
   python3-pip \
   python3-pytest-cov \
   ros-dev-tools \
+  libboost-all-dev \
 ```
 > Make sure you don't get warning or error messages regarding the GPG key.
 
@@ -85,11 +86,32 @@ The source workspace should look like this:
 ```
 
 ## Extend Base Collections with more Flavors
-1. Realsense
+Make sure you are still at the right location:
+```console
+cd ~/ros/humble/src
+```
+1. [diagnotics](https://github.com/ros/diagnostics/tree/ros2-humble)
+```console
+git clone https://github.com/ros/diagnostics.git -b ros2-humble
+```
+1. [vision_opencv](https://github.com/ros-perception/vision_opencv/tree/humble)
+```console
+git clone https://github.com/ros-perception/vision_opencv.git -b humble
+```
+1. [realsense-ros](https://github.com/IntelRealSense/realsense-ros)
 ```console
 git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master src
 ```
- 
+1. [rtabmap]()
+```console
+git clone https://github.com/introlab/rtabmap.git
+```
+1. [rtabmap_ros]()
+```console
+git clone https://github.com/introlab/rtabmap_ros.git -b ros2 
+```
+
+
 ## Install Dependencies using `rosdep`
 ```console
 sudo apt upgrade
