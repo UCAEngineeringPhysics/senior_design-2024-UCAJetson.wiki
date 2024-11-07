@@ -6,6 +6,9 @@ The easiest way to install ROS Humble on Jetson Orin Nano with Jetpack 5.1.3 (Ub
 This guide refers to the official [build from source guide](https://docs.ros.org/en/humble/Installation/Alternatives/Ubuntu-Development-Setup.html) with extended ROS2 packages.
 
 # System Setup
+## Increase SWAP Space
+[How To Add Swap Space](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-20-04)
+
 ## Set Locale
 ```console
 locale  # check for UTF-8
