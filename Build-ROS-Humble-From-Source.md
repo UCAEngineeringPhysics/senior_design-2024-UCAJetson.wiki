@@ -102,6 +102,9 @@ git clone https://github.com/ros/angles.git -b ros2  # nav2 depend
 git clone https://github.com/ros2-gbp/ompl-release.git -b release/humble/ompl
 git clone https://github.com/CCNYRoboticsLab/imu_tools.git -b humble 
 git clone https://github.com/IntelRealSense/realsense-ros.git -b ros2-master
+git clone https://github.com/ros-navigation/navigation2.git -b humble
+git clone https://github.com/introlab/rtabmap.git
+git clone https://github.com/introlab/rtabmap_ros.git -b ros2
 ```
 
 ## Install Dependencies using `rosdep`
@@ -111,12 +114,14 @@ sudo apt upgrade
 sudo rosdep init
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
+ages-ignore nav2_mppi_controller nav2_system_tests nav2_behaviors
 ```
 
 ## Build the Code in the Workspace
 ```console
 cd ~/ros/humble/
-colcon build --symlink-install
+export MAKEFLAGS="-j4" # using all 6 cores may lead to unexpected termination
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --pack
 ```
 
 # Post-Installation
@@ -136,5 +141,7 @@ ros2 run demo_nodes_cpp talker
 ros2 run demo_nodes_py listener
 ```
 
+# Outro
+Test handheld camera SLAM refer to [RTABMAP Usage](RTABMAP-Usage) guide.  
 
 
