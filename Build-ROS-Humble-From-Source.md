@@ -8,7 +8,7 @@ This guide refers to the official [build from source guide](https://docs.ros.org
 # System Setup
 ## Increase SWAP Space
 [How To Add Swap Space](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-20-04)
-
+> And I added 20Gb. 
 ## Set Locale
 ```console
 locale  # check for UTF-8
