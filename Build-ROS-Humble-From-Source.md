@@ -114,14 +114,13 @@ sudo apt upgrade
 sudo rosdep init
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"
-ages-ignore nav2_mppi_controller nav2_system_tests nav2_behaviors
 ```
 
 ## Build the Code in the Workspace
 ```console
 cd ~/ros/humble/
 export MAKEFLAGS="-j4" # using all 6 cores may lead to unexpected termination
-colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --pack
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --packages-ignore nav2_mppi_controller nav2_system_tests nav2_behaviors
 ```
 
 # Post-Installation
